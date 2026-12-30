@@ -1,0 +1,1083 @@
+/* ============================================ */
+/* style.css — كل تنسيقات الموقع                 */
+/* ============================================ */
+
+/* ===== 1) المتغيرات (الألوان) ===== */
+
+:root {
+  --bg: #0e0b08;        /* لون الخلفية الغامق */
+  --bg-2: #17130e;      /* خلفية أفتح شوية */
+  --card: #1c1712;      /* لون الكروت */
+  --border: #2b2318;    /* لون الحدود */
+  --gold: #d4a24c;      /* اللون الدهبي الأساسي */
+  --gold-2: #e8bd6a;    /* دهبي فاتح */
+  --text: #f5efe4;      /* لون النص */
+  --muted: #a89b86;     /* نص رمادي */
+  --radius: 14px;       /* استدارة الزوايا */
+  --shadow: 0 10px 30px rgba(0,0,0,.45);  /* ظل */
+}
+
+/* ===== 2) إعادة الضبط ===== */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+/* * = كل العناصر، بنشيل الهوامش والحدود */
+
+html { scroll-behavior: smooth; }
+/* التمرير يكون ناعم */
+
+body {
+  font-family: 'Cairo', sans-serif;
+  /* الخط الأساسي عربي */
+
+  background: var(--bg);
+  /* لون الخلفية */
+
+  color: var(--text);
+  /* لون النص */
+
+  line-height: 1.7;
+  /* ارتفاع السطر */
+
+  overflow-x: hidden;
+  /* نمنع التمرير الأفقي */
+}
+
+img { max-width: 100%; display: block; }
+/* الصور متخرجش بره الحاوية */
+
+a { color: inherit; text-decoration: none; }
+/* اللينكات بدون خط تحتي */
+
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+/* الأزرار */
+
+input, select, textarea { font-family: inherit; }
+
+.container { width: 92%; max-width: 1200px; margin: 0 auto; }
+/* الحاوية: عرض 92% بحد أقصى 1200px */
+
+/* ===== 3) الأزرار ===== */
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 50px;
+  /* شكل كبسولة */
+
+  font-weight: 700;
+  font-size: 15px;
+  transition: .25s;
+  text-align: center;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), var(--gold-2));
+  /* تدرج دهبي */
+
+  color: #1a1208;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  /* يرتفع شوية عند المرور */
+
+  box-shadow: 0 8px 20px rgba(212,162,76,.35);
+}
+
+.btn-outline { border: 2px solid var(--gold); color: var(--gold); }
+/* زرار مفرغ */
+
+.btn-outline:hover { background: var(--gold); color: #1a1208; }
+
+.btn-ghost { border: 1px solid var(--border); }
+/* زرار شفاف */
+
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+.btn-block { display: block; width: 100%; }
+/* زرار بعرض كامل */
+
+/* ===== 4) النافبار ===== */
+
+.navbar {
+  position: sticky;
+  /* يفضل ثابت فوق */
+
+  top: 0;
+  z-index: 100;
+  background: rgba(14,11,8,.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  gap: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.logo-icon { font-size: 26px; }
+.logo-text b { color: var(--gold); }
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  font-size: 15px;
+}
+
+.nav-links a { color: var(--muted); transition: .2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--gold); }
+
+.cart-btn {
+  position: relative;
+  background: var(--gold);
+  color: #1a1208;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-count {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  background: #e74c3c;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+}
+
+/* ===== 5) الهيرو ===== */
+
+.hero {
+  position: relative;
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  background: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1600') center/cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(14,11,8,.95) 30%, rgba(14,11,8,.5) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+  padding: 60px 0;
+}
+
+.hero-sub { display: block; color: var(--gold); font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+.hero-title { font-size: 62px; font-weight: 900; line-height: 1.1; margin-bottom: 20px; }
+.hero-tagline { font-family: 'Playfair Display', serif; font-style: italic; font-size: 26px; color: var(--gold-2); margin-bottom: 16px; }
+.hero-desc { color: var(--muted); font-size: 17px; margin-bottom: 32px; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* ===== 6) شريط المعلومات ===== */
+
+.quick-info { background: var(--bg-2); border-block: 1px solid var(--border); }
+.quick-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; padding: 22px 0; }
+.quick-item { text-align: center; font-size: 15px; color: var(--muted); }
+.quick-item span { color: var(--gold); margin-left: 6px; }
+
+/* ===== 7) الأقسام العامة ===== */
+
+.section { padding: 70px 0; }
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.section h2 { font-size: 34px; margin-bottom: 10px; }
+.text-center { text-align: center; }
+.link-more { color: var(--gold); font-weight: 600; }
+.link-more:hover { text-decoration: underline; }
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+/* ===== 8) كارت الصنف ===== */
+
+.product-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: .25s;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: var(--shadow);
+}
+
+.product-img { width: 100%; height: 170px; object-fit: cover; }
+.product-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+.product-name { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+.product-desc { font-size: 13px; color: var(--muted); flex: 1; margin-bottom: 12px; }
+.product-bottom { display: flex; justify-content: space-between; align-items: center; }
+.product-price { color: var(--gold); font-weight: 700; font-size: 17px; }
+
+.add-btn {
+  background: var(--gold);
+  color: #1a1208;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: .2s;
+}
+
+.add-btn:hover { transform: scale(1.1); }
+
+/* ===== 9) عن الكافيه ===== */
+
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.about-text h2 { font-size: 34px; margin-bottom: 16px; }
+.about-text p { color: var(--muted); margin-bottom: 20px; }
+.about-list { list-style: none; }
+.about-list li { padding: 8px 0; }
+
+.about-img {
+  height: 400px;
+  border-radius: var(--radius);
+  background: url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=800') center/cover;
+}
+
+/* ===== 10) الموقع ===== */
+
+.location-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 30px; margin-top: 30px; }
+
+.location-info {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px;
+}
+
+.location-info p { margin-bottom: 14px; }
+
+.location-map { border-radius: var(--radius); overflow: hidden; min-height: 300px; }
+.location-map iframe { width: 100%; height: 100%; min-height: 300px; border: 0; }
+
+/* ===== 11) الفوتر ===== */
+
+.footer {
+  background: var(--bg-2);
+  border-top: 1px solid var(--border);
+  padding: 30px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.footer .social { margin-top: 12px; display: flex; gap: 20px; justify-content: center; }
+.footer .social a:hover { color: var(--gold); }
+
+/* ===== 12) الموبايل ===== */
+
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  /* نخفي لينكات النافبار في الموبايل */
+
+  .hero-title { font-size: 42px; }
+  .hero-tagline { font-size: 20px; }
+  .quick-grid { grid-template-columns: repeat(2,1fr); }
+  .about-grid, .location-grid { grid-template-columns: 1fr; }
+  .section { padding: 50px 0; }
+  .section h2 { font-size: 26px; }
+}
+
+@media (max-width: 500px) {
+  .hero-title { font-size: 34px; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { width: 100%; }
+}
+/* ============================================ */
+/* تنسيقات إضافية: صفحة المنيو + السلة الجانبية  */
+/* ============================================ */
+
+/* ===== تخطيط المنيو ===== */
+
+.menu-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  /* منيو + سلة جانبية 360px */
+
+  gap: 30px;
+  align-items: start;
+}
+
+.menu-main { min-width: 0; }
+
+/* ===== السلة الجانبية الثابتة ===== */
+
+.cart-panel {
+  position: sticky;
+  top: 90px;
+  /* تفضل تحت النافبار */
+
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 110px);
+  overflow: hidden;
+}
+
+.cart-panel-head {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-2);
+}
+
+.cart-panel-head h3 { font-size: 18px; }
+.cart-panel-head button { font-size: 20px; color: var(--muted); }
+
+.cart-count-badge {
+  background: var(--gold);
+  color: #1a1208;
+  font-weight: 700;
+  min-width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  font-size: 14px;
+}
+
+.cart-panel-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 16px;
+  min-height: 150px;
+}
+
+.cart-panel-foot {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-2);
+}
+
+.cart-panel-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 17px;
+}
+
+.cart-panel-total b { color: var(--gold); font-size: 20px; }
+
+/* ===== المنيو ===== */
+
+.menu-hero {
+  background: var(--bg-2);
+  padding: 60px 0 40px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.menu-hero h1 { font-size: 44px; margin-bottom: 10px; color: var(--gold); }
+.menu-hero p { color: var(--muted); }
+
+.menu-tools { margin-bottom: 24px; }
+
+.menu-tools input {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 50px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 15px;
+}
+
+.menu-tools input:focus { outline: none; border-color: var(--gold); }
+
+.menu-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.tab {
+  padding: 10px 20px;
+  border-radius: 50px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: .2s;
+}
+
+.tab:hover { border-color: var(--gold); color: var(--gold); }
+.tab.active { background: var(--gold); color: #1a1208; border-color: var(--gold); }
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.no-results { text-align: center; color: var(--muted); padding: 40px 0; }
+
+/* ===== عناصر السلة ===== */
+
+.cart-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.cart-item:last-child { border-bottom: none; }
+
+.cart-item img {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.cart-item-info { flex: 1; }
+.cart-item-info h4 { font-size: 15px; margin-bottom: 4px; }
+.cart-item-info .price { color: var(--gold); font-weight: 700; font-size: 14px; }
+
+.cart-item-qty {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.cart-item-qty button {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-item-qty button:hover { border-color: var(--gold); color: var(--gold); }
+.cart-item-qty span { min-width: 20px; text-align: center; font-weight: 700; }
+
+.cart-item-remove { color: #e74c3c; font-size: 18px; align-self: flex-start; }
+
+.cart-empty { text-align: center; color: var(--muted); padding: 40px 0; }
+
+/* ===== سلة الموبايل ===== */
+
+.mobile-cart-bar {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--gold);
+  color: #1a1208;
+  padding: 14px 20px;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  z-index: 95;
+  box-shadow: 0 -4px 20px rgba(0,0,0,.4);
+  cursor: pointer;
+}
+
+.mobile-cart-sheet {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: rgba(0,0,0,.6);
+  z-index: 250;
+  height: 100vh;
+}
+
+.mobile-cart-sheet.open { display: flex; align-items: flex-end; }
+
+.mobile-cart-sheet-inner {
+  background: var(--bg-2);
+  width: 100%;
+  max-height: 80vh;
+  border-radius: 20px 20px 0 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== الموبايل ===== */
+
+@media (max-width: 900px) {
+
+  .menu-layout { grid-template-columns: 1fr; }
+  /* نخلي المنيو بعرض كامل */
+
+  .cart-panel { display: none; }
+  /* نخفي السلة الجانبية */
+
+  .mobile-cart-bar { display: flex; }
+  /* نظهر شريط الموبايل */
+
+  body { padding-bottom: 70px; }
+  /* نسيب مساحة للشريط */
+
+}
+/* ============================================ */
+/* تنسيقات صفحة تأكيد الأوردر                    */
+/* ============================================ */
+
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  /* الفورم أوسع من الملخص */
+
+  gap: 30px;
+}
+
+.checkout-form, .checkout-summary {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px;
+}
+
+.checkout-form h2, .checkout-summary h2 {
+  margin-bottom: 20px;
+  font-size: 22px;
+  color: var(--gold);
+}
+
+.field { margin-bottom: 16px; }
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.field input, .field select, .field textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 15px;
+}
+
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.hint {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 12px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+}
+
+.summary-item span:last-child {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.cart-total.big {
+  font-size: 22px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.cart-total.big b { color: var(--gold); }
+
+@media (max-width: 900px) {
+  .checkout-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ============================================ */
+/* تنسيقات لوحة التحكم                            */
+/* ============================================ */
+
+/* ===== شاشة تسجيل الدخول ===== */
+
+.admin-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--bg), #1a1208);
+  padding: 20px;
+}
+
+.admin-login-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 40px;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.admin-logo {
+  font-size: 60px;
+  margin-bottom: 16px;
+}
+
+.admin-login-box h1 {
+  font-size: 26px;
+  margin-bottom: 8px;
+  color: var(--gold);
+}
+
+.admin-login-box p {
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.admin-login-box .field {
+  text-align: right;
+  margin-bottom: 16px;
+}
+
+/* ===== إحصائيات لوحة التحكم ===== */
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+}
+
+.stat-card span {
+  font-size: 30px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.stat-card b {
+  font-size: 26px;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.stat-card p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ===== كارت الأوردر ===== */
+
+.order-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.order-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.order-head b { color: var(--gold); }
+
+.order-status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.order-status.new { background: #e74c3c; color: #fff; }
+.order-status.preparing { background: #f39c12; color: #fff; }
+.order-status.done { background: #27ae60; color: #fff; }
+.order-status.cancelled { background: #555; color: #fff; }
+
+.order-info p {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.order-items {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.order-items span {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 50px;
+  font-size: 13px;
+}
+
+.order-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.order-actions button {
+  padding: 8px 16px;
+  border-radius: 50px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.order-actions button:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ===== إضافة صنف ===== */
+
+.admin-add-product {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.admin-add-product h3 {
+  margin-bottom: 16px;
+  color: var(--gold);
+}
+
+.admin-add-product .field {
+  margin-bottom: 12px;
+}
+
+.admin-add-product .btn {
+  margin-top: 8px;
+}
+
+/* ===== صف الصنف في اللوحة ===== */
+
+.admin-product-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+}
+
+.admin-product-row img {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.admin-product-row > div {
+  flex: 1;
+}
+
+.admin-product-row b {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.admin-product-row span {
+  color: var(--gold);
+  font-size: 14px;
+}
+
+.admin-product-row button {
+  padding: 8px 14px;
+  border-radius: 50px;
+  background: #e74c3c;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ===== الموبايل ===== */
+
+@media (max-width: 900px) {
+
+  .admin-login-box { padding: 28px 22px; }
+  .admin-stats { grid-template-columns: 1fr; }
+  .order-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+
+}
+/* ============================================ */
+/* أدوات البحث في إدارة المنيو                    */
+/* ============================================ */
+
+.admin-menu-tools {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.admin-menu-tools input {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 50px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 15px;
+}
+
+.admin-menu-tools input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+/* ============================================ */
+/* شريط السلة السفلي (للموبايل)                    */
+/* ============================================ */
+
+.mobile-cart-bar {
+  display: none;
+  /* مخفي في الديسكتوب */
+  
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  
+  background: linear-gradient(135deg, #d4a24c, #e8bd6a);
+  /* تدرج دهبي */
+  
+  color: #1a1208;
+  padding: 16px 24px;
+  justify-content: space-between;
+  align-items: center;
+  
+  font-weight: 700;
+  font-size: 16px;
+  
+  z-index: 95;
+  box-shadow: 0 -4px 20px rgba(0,0,0,.5);
+  cursor: pointer;
+}
+
+.mobile-cart-bar b {
+  font-size: 18px;
+}
+
+/* ============================================ */
+/* نافذة السلة السفلية (Bottom Sheet)              */
+/* ============================================ */
+
+.mobile-cart-sheet {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.75);
+  z-index: 250;
+}
+
+.mobile-cart-sheet.open {
+  display: flex;
+  align-items: flex-end;
+}
+
+.mobile-cart-sheet-inner {
+  background: #17130e;
+  width: 100%;
+  max-height: 85vh;
+  border-radius: 24px 24px 0 0;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+/* ============================================ */
+/* إظهار الشريط في الموبايل فقط                    */
+/* ============================================ */
+
+@media (max-width: 900px) {
+  .mobile-cart-bar {
+    display: flex;
+  }
+  
+  /* نسيب مساحة في آخر الصفحة عشان الشريط ميغطيش حاجة */
+  body {
+    padding-bottom: 80px;
+  }
+  
+  /* نخفي السلة الجانبية في الموبايل */
+  .cart-panel {
+    display: none;
+  }
+}
+.admin-product-row .btn-edit {
+  padding: 8px 14px;
+  border-radius: 50px;
+  background: #d4a24c;
+  color: #1a1208;
+  font-size: 13px;
+  font-weight: 600;
+  margin-left: 6px;
+}
+/* ============================================ */
+/* المودال (نافذة التعديل)                        */
+/* ============================================ */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.75);
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal[style*="display: flex"] {
+  display: flex !important;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-content {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  padding: 24px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-size: 22px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: var(--gold);
+}
+
+/* ============================================ */
+/* زرار تعديل الصنف                              */
+/* ============================================ */
+
+.admin-product-row .btn-edit {
+  padding: 8px 14px;
+  border-radius: 50px;
+  background: #d4a24c;
+  color: #1a1208;
+  font-size: 13px;
+  font-weight: 600;
+  margin-left: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+.admin-product-row .btn-edit:hover {
+  background: #e8bd6a;
+}

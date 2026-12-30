@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<!-- تعريف HTML5 -->
+
+<html lang="ar" dir="rtl">
+<!-- اللغة عربي، الاتجاه من اليمين لليسار -->
+
+<head>
+
+  <meta charset="UTF-8">
+  <!-- ترميز الحروف -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- عرض صح على الموبايل -->
+
+  <title>تأكيد الأوردر | Coffee Wizard</title>
+  <!-- العنوان -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <!-- خط عربي -->
+
+  <link rel="stylesheet" href="style.css">
+  <!-- ملف التنسيقات -->
+
+</head>
+
+<body>
+
+<!-- ==================== النافبار ==================== -->
+
+<header class="navbar">
+
+  <div class="container nav-inner">
+
+    <a href="index.html" class="logo">
+    <!-- اللوجو -->
+
+      <span class="logo-icon">☕</span>
+      <!-- الأيقونة -->
+
+      <span class="logo-text">Coffee <b>Wizard</b></span>
+      <!-- الاسم -->
+
+    </a>
+
+    <a href="menu.html" class="link-more">← رجوع للمنيو</a>
+    <!-- لينك الرجوع -->
+
+  </div>
+
+</header>
+
+<!-- ==================== المحتوى ==================== -->
+
+<section class="section">
+
+  <div class="container checkout-grid">
+  <!-- شبكة عمودين: فورم + ملخص -->
+
+    <!-- ===== الفورم (يمين) ===== -->
+    <div class="checkout-form">
+
+      <h2>بيانات الأوردر</h2>
+      <!-- العنوان -->
+
+      <div class="field">
+
+        <label>الاسم</label>
+        <!-- اسم الحقل -->
+
+        <input type="text" id="custName" placeholder="اسمك">
+        <!-- خانة الاسم -->
+
+      </div>
+
+      <div class="field">
+
+        <label>رقم التليفون</label>
+        <!-- اسم الحقل -->
+
+        <input type="tel" id="custPhone" placeholder="01xxxxxxxxx">
+        <!-- خانة التليفون -->
+
+      </div>
+
+      <div class="field">
+
+        <label>نوع الأوردر</label>
+        <!-- اسم الحقل -->
+
+        <select id="orderType">
+
+          <option value="delivery">توصيل</option>
+          <!-- اختيار توصيل -->
+
+          <option value="pickup">استلام من الفرع</option>
+          <!-- اختيار استلام -->
+
+        </select>
+
+      </div>
+
+      <div class="field" id="addressField">
+
+        <label>العنوان</label>
+        <!-- اسم الحقل -->
+
+        <textarea id="custAddress" rows="3" placeholder="المنصورة - ..."></textarea>
+        <!-- خانة العنوان -->
+
+      </div>
+
+      <div class="field">
+
+        <label>ملاحظات (اختياري)</label>
+        <!-- اسم الحقل -->
+
+        <textarea id="custNotes" rows="2" placeholder="مثلاً: بدون سكر"></textarea>
+        <!-- خانة الملاحظات -->
+
+      </div>
+
+    </div>
+
+    <!-- ===== ملخص السلة (شمال) ===== -->
+    <div class="checkout-summary">
+
+      <h2>ملخص السلة</h2>
+      <!-- العنوان -->
+
+      <div id="checkoutItems"></div>
+      <!-- الأصناف (بتتملى من JS) -->
+
+      <div class="cart-total big">
+
+        <span>الإجمالي</span>
+        <!-- كلمة الإجمالي -->
+
+        <b id="checkoutTotal">0 ج</b>
+        <!-- الإجمالي -->
+
+      </div>
+
+      <button class="btn btn-primary btn-block" onclick="submitOrder()">تأكيد الأوردر</button>
+      <!-- زرار التأكيد -->
+
+      <p class="hint">هيتم إرسال الأوردر على واتساب الكافيه للتأكيد</p>
+      <!-- ملاحظة -->
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ==================== الجافاسكريبت ==================== -->
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+
+<!-- إعدادات Firebase -->
+<script src="firebase-config.js"></script>
+
+<!-- ربط Firebase (حفظ الأوردرات) -->
+<script src="firebase-db.js"></script>
+
+<!-- ملفاتنا -->
+<script src="data.js"></script>
+<script src="cart.js"></script>
+<script src="checkout.js"></script>
+
+</body>
+
+</html>

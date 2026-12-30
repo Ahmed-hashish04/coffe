@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<!-- تعريف إن الملف ده HTML5 -->
+
+<html lang="ar" dir="rtl">
+<!-- lang="ar" = اللغة عربي -->
+<!-- dir="rtl" = الاتجاه من اليمين لليسار -->
+
+<head>
+<!-- منطقة الرأس: الإعدادات اللي مش بتظهر للمستخدم -->
+
+  <meta charset="UTF-8">
+  <!-- ترميز الحروف -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- يخلي الصفحة تظهر صح على الموبايل -->
+
+  <title>Coffee Wizard | قهوة مختصة في المنصورة</title>
+  <!-- العنوان في تاب المتصفح -->
+
+  <meta name="description" content="Coffee Wizard - كافيه قهوة مختصة في المنصورة. اطلب أونلاين وشوف المنيو.">
+  <!-- وصف الصفحة لمحركات البحث -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+  <!-- خطوط جوجل -->
+
+  <link rel="stylesheet" href="style.css">
+  <!-- ملف التنسيقات -->
+
+</head>
+
+<body>
+<!-- كل اللي المستخدم بيشوفه -->
+
+<!-- ==================== النافبار ==================== -->
+
+<header class="navbar">
+<!-- الشريط العلوي الثابت -->
+
+  <div class="container nav-inner">
+
+    <a href="index.html" class="logo">
+    <!-- اللوجو -->
+
+      <span class="logo-icon">☕</span>
+      <!-- أيقونة الفنجان -->
+
+      <span class="logo-text">Coffee <b>Wizard</b></span>
+      <!-- الاسم، وWizard دهبي -->
+
+    </a>
+
+    <nav class="nav-links">
+    <!-- لينكات التنقل -->
+
+      <a href="index.html" class="active">الرئيسية</a>
+      <!-- الرئيسية (active) -->
+
+      <a href="menu.html">المنيو</a>
+      <!-- المنيو -->
+
+      <a href="#about">عن الكافيه</a>
+      <!-- قسم عن الكافيه -->
+
+      <a href="#location">الموقع</a>
+      <!-- قسم الموقع -->
+
+    </nav>
+
+    <a href="menu.html" class="cart-btn">
+    <!-- زرار السلة -->
+
+      <span>🛒</span>
+      <!-- أيقونة السلة -->
+
+      <span class="cart-count" id="cartCount">0</span>
+      <!-- عدد الأصناف في السلة -->
+
+    </a>
+
+  </div>
+
+</header>
+
+<!-- ==================== الهيرو ==================== -->
+
+<section class="hero">
+
+  <div class="hero-overlay"></div>
+  <!-- طبقة غامقة فوق الصورة -->
+
+  <div class="container hero-content">
+
+    <span class="hero-sub">أهلاً بيك في</span>
+    <!-- سطر صغير فوق -->
+
+    <h1 class="hero-title">Coffee Wizard</h1>
+    <!-- العنوان الرئيسي -->
+
+    <p class="hero-tagline">Your coffee. Your moment.</p>
+    <!-- الجملة التسويقية -->
+
+    <p class="hero-desc">قهوة مختصة، مشروبات منعشة، وأجواء تستاهل تقعد فيها على النيل.</p>
+    <!-- الوصف -->
+
+    <div class="hero-actions">
+    <!-- الـ 3 أزرار -->
+
+      <a href="menu.html" class="btn btn-primary">شوف المنيو</a>
+      <!-- زرار المنيو -->
+
+      <a href="https://wa.me/201080937338" class="btn btn-outline" target="_blank">اطلب واتساب</a>
+      <!-- زرار واتساب -->
+
+      <a href="#location" class="btn btn-ghost">📍 الموقع</a>
+      <!-- زرار الموقع -->
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ==================== شريط المعلومات السريع ==================== -->
+
+<section class="quick-info">
+
+  <div class="container quick-grid">
+
+    <div class="quick-item"><span>☕</span> قهوة مختصة</div>
+    <!-- معلومة 1 -->
+
+    <div class="quick-item"><span>📍</span> المنصورة، مصر</div>
+    <!-- معلومة 2 -->
+
+    <div class="quick-item"><span>🕐</span> مفتوح لحد 12 بالليل</div>
+    <!-- معلومة 3 -->
+
+    <div class="quick-item"><span>📞</span> 01080937338</div>
+    <!-- معلومة 4 -->
+
+  </div>
+
+</section>
+
+<!-- ==================== الأكثر طلباً ==================== -->
+
+<section class="section">
+
+  <div class="container">
+
+    <div class="section-head">
+
+      <h2>الأكثر طلباً</h2>
+      <!-- عنوان القسم -->
+
+      <a href="menu.html" class="link-more">شوف المنيو كامل ←</a>
+      <!-- لينك -->
+
+    </div>
+
+    <div class="featured-grid" id="featuredGrid"></div>
+    <!-- بيتتملى من main.js -->
+
+  </div>
+
+</section>
+
+<!-- ==================== عن الكافيه ==================== -->
+
+<section class="section about-section" id="about">
+
+  <div class="container about-grid">
+
+    <div class="about-text">
+
+      <h2>أكتر من مجرد قهوة</h2>
+      <!-- العنوان -->
+
+      <p>Coffee Wizard بدأ بحلم بسيط: نقدم قهوة مختصة بجودة عالية في مكان دافي ومريح. كل فنجان بيتحضر بحب، وكل ضيف بيتعامل كإنه في بيته.</p>
+      <!-- الفقرة -->
+
+      <ul class="about-list">
+      <!-- قائمة نقطية -->
+
+        <li>✅ حبوب مختصة محمصة طازة</li>
+        <!-- نقطة 1 -->
+
+        <li>✅ مشروبات منعشة وحلويات</li>
+        <!-- نقطة 2 -->
+
+        <li>✅ أجواء هادية وواي فاي سريع</li>
+        <!-- نقطة 3 -->
+
+      </ul>
+
+    </div>
+
+    <div class="about-img"></div>
+    <!-- صورة الكافيه -->
+
+  </div>
+
+</section>
+
+<!-- ==================== الموقع ==================== -->
+
+<section class="section location-section" id="location">
+
+  <div class="container">
+
+    <h2 class="text-center">فينا مكانك</h2>
+    <!-- العنوان في الوسط -->
+
+    <div class="location-grid">
+
+      <div class="location-info">
+
+        <p><b>📍 العنوان:</b> المنصورة - شارع الجمهورية</p>
+        <!-- العنوان -->
+
+        <p><b>🕐 المواعيد:</b> يومياً من 8 صباحاً لـ 12 بالليل</p>
+        <!-- المواعيد -->
+
+        <p><b>📞 التليفون:</b> 01080937338</p>
+        <!-- التليفون -->
+
+        <a href="https://maps.google.com/?q=Mansoura" target="_blank" class="btn btn-primary">افتح في جوجل مابس</a>
+        <!-- زرار مابس -->
+
+      </div>
+
+      <div class="location-map">
+
+        <iframe src="https://www.google.com/maps?q=Mansoura&output=embed" loading="lazy"></iframe>
+        <!-- خريطة جوجل -->
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ==================== الفوتر ==================== -->
+
+<footer class="footer">
+
+  <div class="container">
+
+    <p>Coffee Wizard © 2026 — كل الحقوق محفوظة</p>
+    <!-- الحقوق -->
+
+    <div class="social">
+
+      <a href="#">فيسبوك</a>
+      <!-- فيسبوك -->
+
+      <a href="#">إنستجرام</a>
+      <!-- إنستجرام -->
+
+      <a href="https://wa.me/201080937338">واتساب</a>
+      <!-- واتساب -->
+
+    </div>
+
+  </div>
+
+</footer>
+
+<!-- ==================== ملفات الجافاسكريبت ==================== -->
+
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+<!-- مكتبة Firebase الأساسية -->
+
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+<!-- مكتبة Firestore -->
+
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+<!-- مكتبة Auth -->
+
+<script src="firebase-config.js"></script>
+<!-- إعدادات Firebase -->
+
+<script src="data.js"></script>
+<!-- الأصناف -->
+
+<script src="cart.js"></script>
+<!-- السلة -->
+
+<script src="main.js"></script>
+<!-- سكريبت الرئيسية -->
+
+</body>
+
+</html>

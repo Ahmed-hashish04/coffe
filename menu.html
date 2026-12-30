@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<!-- تعريف إن الملف ده HTML5 -->
+
+<html lang="ar" dir="rtl">
+<!-- اللغة عربي، والاتجاه من اليمين لليسار -->
+
+<head>
+<!-- منطقة الرأس: الإعدادات اللي مش بتظهر للمستخدم -->
+
+  <meta charset="UTF-8">
+  <!-- ترميز الحروف -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- يخلي الصفحة تظهر صح على الموبايل -->
+
+  <title>المنيو | Coffee Wizard</title>
+  <!-- العنوان في تاب المتصفح -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+  <!-- خطوط جوجل -->
+
+  <link rel="stylesheet" href="style.css">
+  <!-- ملف التنسيقات -->
+
+</head>
+
+<body>
+<!-- كل اللي المستخدم بيشوفه -->
+
+<!-- ==================== النافبار ==================== -->
+
+<header class="navbar">
+
+  <div class="container nav-inner">
+
+    <a href="index.html" class="logo">
+    <!-- اللوجو (بيرجع للرئيسية) -->
+
+      <span class="logo-icon">☕</span>
+      <!-- أيقونة الفنجان -->
+
+      <span class="logo-text">Coffee <b>Wizard</b></span>
+      <!-- الاسم -->
+
+    </a>
+
+    <nav class="nav-links">
+    <!-- لينكات التنقل -->
+
+      <a href="index.html">الرئيسية</a>
+      <!-- الرئيسية -->
+
+      <a href="menu.html" class="active">المنيو</a>
+      <!-- المنيو (active = الصفحة الحالية) -->
+
+      <a href="index.html#about">عن الكافيه</a>
+      <!-- عن الكافيه -->
+
+      <a href="index.html#location">الموقع</a>
+      <!-- الموقع -->
+
+    </nav>
+
+    <a href="checkout.html" class="cart-btn">
+    <!-- زرار السلة (يروح لتأكيد الأوردر) -->
+
+      <span>🛒</span>
+      <!-- أيقونة السلة -->
+
+      <span class="cart-count" id="cartCount">0</span>
+      <!-- عدد الأصناف -->
+
+    </a>
+
+  </div>
+
+</header>
+
+<!-- ==================== عنوان الصفحة ==================== -->
+
+<section class="menu-hero">
+<!-- قسم بسيط فيه العنوان -->
+
+  <div class="container">
+
+    <h1>المنيو</h1>
+    <!-- العنوان الكبير -->
+
+    <p>اختار مشروبك المفضل — الطلب بيظهر على الجنب على طول</p>
+    <!-- جملة صغيرة -->
+
+  </div>
+
+</section>
+
+<!-- ==================== المنيو ==================== -->
+
+<section class="section">
+
+  <div class="container menu-layout">
+  <!-- menu-layout = شبكة: منيو + سلة جانبية -->
+
+    <!-- الجزء الأيمن: المنيو -->
+    <div class="menu-main">
+
+      <div class="menu-tools">
+      <!-- أدوات البحث -->
+
+        <input type="text" id="searchInput" placeholder="🔎 دوّر على حاجة... (مثلاً: لاتيه)">
+        <!-- مربع البحث -->
+
+      </div>
+
+      <div class="menu-tabs" id="menuTabs"></div>
+      <!-- التبويبات (بتتملى من menu.js) -->
+
+      <div class="menu-grid" id="menuGrid"></div>
+      <!-- شبكة الأصناف (بتتملى من menu.js) -->
+
+      <p class="no-results" id="noResults" style="display:none">مفيش نتائج مطابقة</p>
+      <!-- رسالة لو مفيش نتائج -->
+
+    </div>
+
+    <!-- الجزء الأيسر: السلة الجانبية (ثابتة) -->
+    <aside class="cart-panel">
+
+      <div class="cart-panel-head">
+
+        <h3>🛒 طلبك</h3>
+        <!-- عنوان السلة -->
+
+        <span class="cart-count-badge" id="cartCountBadge">0</span>
+        <!-- عداد الأصناف -->
+
+      </div>
+
+      <div class="cart-panel-items" id="cartItems">
+      <!-- قائمة الأصناف في السلة -->
+
+        <p class="cart-empty">لسه مختارتش حاجة</p>
+        <!-- رسالة لو السلة فاضية -->
+
+      </div>
+
+      <div class="cart-panel-foot">
+      <!-- الجزء السفلي: الإجمالي + زرار -->
+
+        <div class="cart-panel-total">
+
+          <span>الإجمالي</span>
+          <!-- كلمة الإجمالي -->
+
+          <b id="cartTotal">0 ج</b>
+          <!-- الإجمالي -->
+
+        </div>
+
+        <a href="checkout.html" class="btn btn-primary btn-block">تأكيد الأوردر</a>
+        <!-- زرار تأكيد الأوردر -->
+
+      </div>
+
+    </aside>
+
+  </div>
+
+</section>
+
+<!-- ==================== سلة الموبايل (Bottom Sheet) ==================== -->
+
+<div class="mobile-cart-bar" id="mobileCartBar" onclick="openMobileCart()">
+<!-- شريط في أسفل الشاشة في الموبايل -->
+
+  <span>🛒 عرض الطلب (<b id="mobileCartCount">0</b>)</span>
+  <!-- عدد الأصناف -->
+
+  <b id="mobileCartTotal">0 ج</b>
+  <!-- الإجمالي -->
+
+</div>
+
+<div class="mobile-cart-sheet" id="mobileCartSheet">
+<!-- نافذة السلة اللي بتطلع من تحت في الموبايل -->
+
+  <div class="mobile-cart-sheet-inner">
+
+    <div class="cart-panel-head">
+
+      <h3>🛒 طلبك</h3>
+      <!-- العنوان -->
+
+      <button onclick="closeMobileCart()">✕</button>
+      <!-- زرار الغلق -->
+
+    </div>
+
+    <div class="cart-panel-items" id="mobileCartItems"></div>
+    <!-- الأصناف -->
+
+    <div class="cart-panel-foot">
+
+      <div class="cart-panel-total">
+
+        <span>الإجمالي</span>
+
+        <b id="mobileCartTotalInside">0 ج</b>
+        <!-- الإجمالي -->
+
+      </div>
+
+      <a href="checkout.html" class="btn btn-primary btn-block">تأكيد الأوردر</a>
+      <!-- زرار الأوردر -->
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ==================== ملفات الجافاسكريبت ==================== -->
+
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+<!-- مكتبة Firebase -->
+
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+<!-- مكتبة Firestore -->
+
+<script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+<!-- مكتبة Auth -->
+
+<script src="firebase-config.js"></script>
+<!-- إعدادات Firebase -->
+
+<script src="data.js"></script>
+<!-- الأصناف -->
+
+<script src="cart.js"></script>
+<!-- السلة -->
+
+<script src="menu.js"></script>
+<!-- سكريبت المنيو -->
+
+</body>
+
+</html>
